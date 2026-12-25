@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shamim Hossain — Research Data Systems</title>
+<meta name="description" content="Secure data collection systems for health and development research: the form, the server, and the documentation your donor asks for.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --bg:#081b21; --bg2:#0c2a31; --bg3:#123f47;
+    --mint:#8fd4cd; --mint-dim:rgba(143,212,205,.22);
+    --gold:#eab55c; --gold-soft:#f0c274;
+    --ink:#f0f7f6; --ink-dim:rgba(240,247,246,.66); --ink-faint:rgba(240,247,246,.42);
+    --card:rgba(255,255,255,.035); --card-hover:rgba(143,212,205,.07);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Archivo",system-ui,-apple-system,sans-serif;
+    background:var(--bg); color:var(--ink);
+    line-height:1.6; min-height:100vh;
+    background-image:
+      radial-gradient(900px 600px at 78% 8%, rgba(31,107,116,.40), transparent 60%),
+      linear-gradient(170deg, #081b21 0%, #0c2a31 52%, #123f47 100%);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:72px 16px 64px}
+  @media(min-width:700px){.wrap{padding:96px 24px 80px}}
+  .eyebrow{
+    font-family:"IBM Plex Mono",ui-monospace,monospace;
+    font-size:12px;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--mint);opacity:.92;margin-bottom:18px;
+  }
+  h1{
+    font-size:clamp(30px,6.4vw,46px);font-weight:700;line-height:1.14;
+    letter-spacing:-.02em;margin-bottom:18px;
+  }
+  h1 em{font-style:normal;color:var(--gold-soft)}
+  .lede{font-size:clamp(16px,2.4vw,18.5px);color:var(--ink-dim);max-width:60ch}
+  .rule{width:64px;height:3px;background:var(--gold);margin:34px 0 10px}
+
+  h2{
+    font-family:"IBM Plex Mono",ui-monospace,monospace;
+    font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--mint);font-weight:500;margin:44px 0 16px;
+  }
+
+  .cards{display:grid;gap:14px}
+  .card{
+    display:block;text-decoration:none;color:inherit;
+    background:var(--card);border:1px solid var(--mint-dim);border-radius:12px;
+    padding:20px 20px 18px;position:relative;
+    transition:background .18s ease, border-color .18s ease, transform .18s ease;
+  }
+  a.card:hover,a.card:focus-visible{
+    background:var(--card-hover);border-color:rgba(143,212,205,.46);transform:translateY(-2px);
+  }
+  a.card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .card .num{
+    font-family:"IBM Plex Mono",ui-monospace,monospace;
+    font-size:11.5px;color:var(--mint);letter-spacing:.1em;
+  }
+  .card h3{font-size:19px;font-weight:600;margin:6px 0 6px;letter-spacing:-.01em}
+  .card h3 .arrow{color:var(--gold);display:inline-block;transition:transform .18s ease}
+  a.card:hover h3 .arrow{transform:translateX(4px)}
+  .card p{font-size:14.5px;color:var(--ink-dim);line-height:1.55}
+  .tag{
+    display:inline-block;margin-top:12px;
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;
+    letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ink-faint);border:1px solid var(--mint-dim);
+    border-radius:999px;padding:3px 10px;
+  }
+  .card.soon{opacity:.58}
+  .card.soon .tag{color:var(--gold);border-color:rgba(234,181,92,.4)}
+
+  .note{
+    margin-top:30px;padding:16px 18px;border-left:2px solid var(--gold);
+    background:rgba(234,181,92,.06);border-radius:0 8px 8px 0;
+    font-size:14px;color:var(--ink-dim);
+  }
+
+  footer{
+    margin-top:56px;padding-top:26px;border-top:1px solid var(--mint-dim);
+    display:flex;flex-wrap:wrap;gap:14px 26px;align-items:baseline;
+    justify-content:space-between;
+  }
+  .who{font-size:15.5px;font-weight:600}
+  .who span{display:block;font-weight:400;font-size:13.5px;color:var(--ink-faint);margin-top:3px}
+  .links{display:flex;flex-wrap:wrap;gap:18px}
+  footer a{
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;
+    color:var(--mint);text-decoration:none;border-bottom:1px solid transparent;
+  }
+  footer a:hover,footer a:focus-visible{border-bottom-color:var(--mint)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Research data systems</div>
+  <h1>I build and host secure data collection systems for<br><em>health and development research.</em></h1>
+  <p class="lede">
+    The instrument, the server it runs on, and the documentation your donor
+    asks for. Below is a complete working example, built end to end on
+    synthetic data.
+  </p>
+  <div class="rule"></div>
+
+  <h2>The demo — one study, four pieces</h2>
+
+  <div class="cards">
+    <a class="card" href="https://intldata.org/f/TjtvbWcKI1vbVcUJwVT72QjrB6BOPwt?st=uIBvhJB3ouy7Xf0dtzSOCT4FhtD66VcBMi22$OQJ6XliYReNc7AhvqWY1MSxwDwa">
+      <div class="num">01</div>
+      <h3>Fill in the live form <span class="arrow">&rarr;</span></h3>
+      <p>
+        Opens in any browser — no account, no app to install. Cascading site
+        and cluster lists, repeat groups sized by an earlier answer, range
+        checks on every measurement, and a red flag that appears the moment a
+        child's MUAC falls below 115&nbsp;mm. Switch language at the top to see
+        the Bangla version, error messages included.
+      </p>
+      <span class="tag">Self-hosted ODK Central</span>
+    </a>
+
+    <a class="card soon" href="#">
+      <div class="num">02</div>
+      <h3>Read the form definition <span class="arrow">&rarr;</span></h3>
+      <p>
+        The XLSForm behind it, with every calculation, constraint and skip rule
+        commented in the README — so you can see how it is built, not just that
+        it works.
+      </p>
+      <span class="tag">Coming soon</span>
+    </a>
+
+    <a class="card soon" href="#">
+      <div class="num">03</div>
+      <h3>Open the monitoring dashboard <span class="arrow">&rarr;</span></h3>
+      <p>
+        Three hundred synthetic submissions turned into what a study team
+        actually watches each week: progress by site, interviewer performance,
+        data quality flags, and a map of visited clusters.
+      </p>
+      <span class="tag">Coming soon</span>
+    </a>
+    <a class="card soon" href="#">
+      <div class="num">04</div>
+      <h3>Read the data management plan <span class="arrow">&rarr;</span></h3>
+      <p>
+        The part most projects discover too late: where the data lives, who can
+        reach it, how it is encrypted, how backups are tested, and how
+        participants are de-identified before analysis.
+      </p>
+      <span class="tag">Coming soon</span>
+    </a>
+
+  </div>
+
+  <div class="note">
+    <strong>Everything here is synthetic.</strong> The study, the sites and
+    every record were generated for demonstration. No real participant data
+    appears anywhere on this site, and none ever will.
+  </div>
+
+  <footer>
+    <div class="who">
+      Shamim Hossain
+      <span>Research data systems · Dhaka, Bangladesh</span>
+    </div>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/shamim-hossain-data">LinkedIn</a>
+      <a href="https://github.com/shamim-intl">GitHub</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
