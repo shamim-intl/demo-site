@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<title>Live survey instrument — Shamim Hossain</title>
+<meta name="description" content="A household nutrition survey running on a self-hosted ODK Central server.">
+<style>
+:root{
+  --bg:#081b21; --mint:#8fd4cd; --line:rgba(143,212,205,.22);
+  --gold:#eab55c; --gold2:#f0c274;
+  --ink:#f0f7f6; --ink2:rgba(240,247,246,.68); --ink3:rgba(240,247,246,.42);
+  --card:rgba(255,255,255,.035); --cardh:rgba(143,212,205,.075);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{font-family:"Archivo",system-ui,-apple-system,sans-serif;background:var(--bg);
+  color:var(--ink);line-height:1.65;min-height:100vh;
+  background-image:radial-gradient(1000px 680px at 80% -4%,rgba(31,107,116,.42),transparent 62%),
+    linear-gradient(168deg,#081b21 0%,#0c2a31 48%,#123f47 100%);
+  background-attachment:fixed}
+img{max-width:100%;display:block}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+@media(min-width:760px){.wrap{padding:0 24px}}
+
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
+  background:rgba(8,27,33,.78);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;
+  gap:16px;height:60px}
+.brand{font-weight:700;font-size:15.5px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--gold2)}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap}
+.navlinks a{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.04em;
+  color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:6px}
+.navlinks a:hover{color:var(--mint);background:var(--cardh)}
+@media(max-width:600px){.brand{display:none}.navlinks{width:100%;justify-content:space-between}
+  .navlinks a{padding:6px 4px;font-size:11.5px}}
+
+section{padding:64px 0}
+@media(min-width:760px){section{padding:84px 0}}
+.label{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--mint);margin-bottom:12px}
+h2{font-size:clamp(23px,3.6vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.2;
+  margin-bottom:12px}
+h2 em{font-style:normal;color:var(--gold2)}
+.intro{font-size:16px;color:var(--ink2);max-width:62ch;margin-bottom:30px}
+.btn{display:inline-block;margin-top:22px;font-family:"IBM Plex Mono",monospace;
+  font-size:13px;letter-spacing:.04em;text-decoration:none;color:var(--bg);
+  background:var(--gold);padding:11px 20px;border-radius:8px;font-weight:500;
+  transition:background .18s,transform .18s}
+.btn:hover{background:var(--gold2);transform:translateY(-1px)}
+
+#contact ul{list-style:none;margin:4px 0 8px}
+#contact ul li{font-size:15.5px;color:var(--ink2);padding-left:20px;position:relative;
+  margin-bottom:7px}
+#contact ul li:before{content:"→";position:absolute;left:0;color:var(--gold)}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:14px;margin-top:34px}
+.block{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.block .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mint);margin-bottom:7px}
+.block a,.block span{font-size:15px;color:var(--ink);text-decoration:none;word-break:break-word}
+.block a:hover{color:var(--gold2)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink3)}
+.back{display:inline-block;margin:34px 0 10px;font-family:"IBM Plex Mono",monospace;
+  font-size:12.5px;color:var(--mint);text-decoration:none}
+.back:hover{color:var(--gold2)}
+.ptitle{font-size:clamp(27px,5vw,40px);font-weight:700;letter-spacing:-.025em;line-height:1.12}
+.psub{font-size:17px;color:var(--gold2);margin-top:10px}
+article{padding-bottom:40px}
+article h2{margin-top:52px}
+article h3{font-size:18px;font-weight:600;margin:26px 0 8px}
+article p{font-size:16px;color:var(--ink2);margin-bottom:14px;max-width:64ch}
+article figure{margin:18px 0 24px}
+article figure img{border:1px solid var(--line);border-radius:10px;width:100%}
+article figcaption{font-size:13.5px;color:var(--ink3);margin-top:9px}
+table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:14.5px}
+th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);
+  vertical-align:top}
+th{color:var(--mint);font-family:"IBM Plex Mono",monospace;font-size:11.5px;
+  letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+td{color:var(--ink2)}
+td:first-child{color:var(--ink);width:34%;padding-right:18px}
+.embed,.ph{aspect-ratio:16/9;width:100%;border-radius:12px;border:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(143,212,205,.10),rgba(143,212,205,.03));
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:24px;color:var(--ink3);font-size:14.5px}
+.ph{aspect-ratio:16/10;font-family:"IBM Plex Mono",monospace;font-size:12px;
+  letter-spacing:.14em;text-transform:uppercase;color:rgba(143,212,205,.5)}
+
+html.js .reveal{opacity:0;transform:translateY(18px);will-change:opacity,transform;
+  transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+html.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html.js .reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html">Shamim<span>.</span></a>
+  <div class="navlinks">
+    <a href="index.html#home">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#portfolio">Portfolio</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+</div></nav>
+
+<div class="wrap">
+  <a class="back" href="index.html#portfolio">&larr; Back to portfolio</a>
+  <h1 class="ptitle">Live survey instrument</h1>
+  <p class="psub">A household nutrition survey on a self-hosted ODK Central server</p>
+</div>
+
+<div class="wrap"><article>
+
+  <h2>Summary</h2>
+  <div class="embed">A short walkthrough video goes here.<br>Until then, open the live form below and try it yourself.</div>
+  <p>A complete household survey instrument &mdash; 44 questions across seven sections, in
+     English and Bangla &mdash; built in XLSForm and deployed to an ODK Central server I run
+     myself on a Linux VPS. Every record in it is synthetic.</p>
+  <p><a class="btn" href="https://intldata.org/f/TjtvbWcKI1vbVcUJwVT72QjrB6BOPwt?st=uIBvhJB3ouy7Xf0dtzSOCT4FhtD66VcBMi22$OQJ6XliYReNc7AhvqWY1MSxwDwa">Open the live form &rarr;</a></p>
+  <h2>Problem statement</h2>
+  <p>Most survey data is lost before anyone analyses it. A field team enters an
+     implausible weight at the end of a long day; a child under five is skipped because
+     the interviewer did not notice the household had one; a measurement that should
+     have triggered a referral is simply recorded and moved past.</p>
+  <p>None of that is caught by cleaning afterwards. By then the household is gone. The
+     only place to catch it is on the tablet, in the moment &mdash; which means the instrument
+     has to do the catching.</p>
+
+  <h2>What the instrument does</h2>
+
+  <h3>Cascading selection</h3>
+  <p>Choosing a study site filters the cluster list to that site only. Interviewers
+     cannot record a household in a cluster that does not exist.</p>
+  <figure>
+    <div class="ph">Cascading site and cluster selection</div>
+    <figcaption>Cluster options are filtered by the selected site.</figcaption>
+  </figure>
+
+  <h3>Repeat groups sized by an earlier answer</h3>
+  <p>The household roster repeats exactly as many times as the reported household size,
+     labelled "Member 3 of 7" as it goes. A calculation then counts children under five
+     and women aged 15&ndash;49 from that roster, and the child module opens itself the
+     right number of times.</p>
+  <figure>
+    <div class="ph">Household roster repeat group</div>
+    <figcaption>The roster drives the rest of the questionnaire.</figcaption>
+  </figure>
+
+  <h3>Validation at the point of entry</h3>
+  <p>Household IDs must match a pattern. Dates of birth cannot be in the future or more
+     than five years back. Weight, height and MUAC each have a plausible range, and a
+     value outside it returns "please re-measure" in the interviewer's own language.</p>
+
+  <h3>Real-time clinical flags</h3>
+  <p>A MUAC below 115&nbsp;mm raises a severe acute malnutrition warning and makes a
+     referral field mandatory before the form can continue. Between 115 and 124&nbsp;mm
+     it prompts counselling instead. The food-security score is calculated as the answers
+     are given, and flags the household for follow-up at a threshold.</p>
+  <figure>
+    <div class="ph">Real-time malnutrition flag</div>
+    <figcaption>The flag appears while the child is still in front of the interviewer.</figcaption>
+  </figure>
+
+  <h3>Bilingual, including the errors</h3>
+  <p>Every question, hint and validation message exists in English and Bangla. The
+     language switch is at the top of the form. Translating the questions is common;
+     translating the error messages is what makes the validation usable in the field.</p>
+
+  <h2>How it is deployed</h2>
+  <p>ODK Central runs in Docker on a Linux VPS with a real domain and TLS certificate.
+     Public access to this demonstration form is granted through a revocable link that
+     carries no account and reaches nothing else on the server. Study projects are
+     separate, and the two never touch.</p>
+  <p>PostgreSQL is backed up on a schedule, off the provider account, and the restore is
+     tested &mdash; because a backup nobody has restored is not a backup.</p>
+  <h2>Tools and technologies</h2>
+  <table>
+    <tr><th>Tool</th><th>Used for</th></tr>
+    <tr><td>XLSForm</td><td>Instrument definition: logic, constraints, translations</td></tr>
+    <tr><td>ODK Central</td><td>Form hosting, submissions, user and access management</td></tr>
+    <tr><td>ODK Collect</td><td>Offline collection on Android devices</td></tr>
+    <tr><td>Docker &amp; Docker Compose</td><td>Deployment and upgrades</td></tr>
+    <tr><td>Linux (VPS)</td><td>Host, firewall, scheduled jobs</td></tr>
+    <tr><td>Nginx &amp; TLS</td><td>HTTPS and certificate renewal</td></tr>
+    <tr><td>PostgreSQL</td><td>Submission storage; dump, restore and backup testing</td></tr>
+    <tr><td>R / Python</td><td>Synthetic data generation and downstream cleaning</td></tr>
+  </table>
+
+  <h2>Try it</h2>
+  <table>
+    <tr><th>Resource</th><th>Link</th></tr>
+    <tr><td>Live form (browser)</td><td><a href="https://intldata.org/f/TjtvbWcKI1vbVcUJwVT72QjrB6BOPwt?st=uIBvhJB3ouy7Xf0dtzSOCT4FhtD66VcBMi22$OQJ6XliYReNc7AhvqWY1MSxwDwa" style="color:var(--mint)">Open &rarr;</a></td></tr>
+    <tr><td>XLSForm and README</td><td><span style="color:var(--ink3)">In preparation</span></td></tr>
+    <tr><td>Monitoring dashboard</td><td><span style="color:var(--ink3)">In preparation</span></td></tr>
+  </table>
+
+</article></div>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="label">Contact</div>
+    <h2>Let's build something <em>that holds up.</em></h2>
+    <p class="intro">Running a study and not sure the data will survive it? I can help with:</p>
+    <ul>
+      <li>Designing the survey instrument &mdash; multilingual, validated, field-tested</li>
+      <li>Standing up and maintaining your own server, so the data stays yours</li>
+      <li>The data management plan and SOPs your donor or ethics committee asks for</li>
+    </ul>
+    <a class="btn" href="mailto:shamimuclabd88@gmail.com">Send me an email &rarr;</a>
+
+    <div class="blocks">
+      <div class="block"><div class="k">Email</div><a href="mailto:shamimuclabd88@gmail.com">shamimuclabd88@gmail.com</a></div>
+      <div class="block"><div class="k">LinkedIn</div><a href="https://www.linkedin.com/in/shamim-hossain-data">in/shamim-hossain-data</a></div>
+      <div class="block"><div class="k">GitHub</div><a href="https://github.com/shamim-intl">github.com/shamim-intl</a></div>
+      <div class="block"><div class="k">Based in</div><span>Dhaka, Bangladesh</span></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span>&copy; 2026 Shamim Hossain</span>
+  <span>Built to be checked, not just believed.</span>
+</div></footer>
+<script>
+(function(){
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window) || reduce) return;
+  root.classList.add('js');
+
+  var SOLO = [
+    'section .wrap > .label', 'section .wrap > h2', 'section .wrap > .intro',
+    'section .wrap > p', 'section .wrap > ul', 'section .wrap > .btn',
+    'article > h2', 'article > h3', 'article > p', 'article > figure',
+    'article > table', 'article > .embed',
+    '.wrap > .back', '.wrap > .ptitle', '.wrap > .psub'
+  ].join(',');
+
+  var GROUPS = ['.blocks'];
+
+  var items = [];
+  document.querySelectorAll(SOLO).forEach(function(el){
+    el.classList.add('reveal'); items.push(el);
+  });
+  GROUPS.forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(group){
+      Array.prototype.forEach.call(group.children, function(child, i){
+        child.classList.add('reveal');
+        child.style.transitionDelay = Math.min(i * 70, 420) + 'ms';
+        items.push(child);
+      });
+    });
+  });
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      e.target.classList.toggle('in', e.isIntersecting);
+    });
+  }, { rootMargin: '-6% 0px -6% 0px', threshold: 0.05 });
+
+  items.forEach(function(el){ io.observe(el); });
+
+  requestAnimationFrame(function(){
+    items.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight * 0.94) el.classList.add('in');
+    });
+  });
+})();
+</script>
+</body></html>
