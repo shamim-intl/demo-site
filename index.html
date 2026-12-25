@@ -122,6 +122,18 @@ div.shot span{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacin
 .tools{display:flex;flex-wrap:wrap;gap:10px}
 .tool{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink2);
   background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+/* ---- services: full-width divider list ---- */
+#services .wrap{max-width:1180px}
+#services h2,#services .label,#services .intro{max-width:none}
+.services{display:block}
+.svc{background:none;border:none;border-radius:0;padding:26px 0 24px;
+  border-top:1px solid var(--line)}
+.svc:first-child{border-top:none;padding-top:4px}
+.svc .ico{display:none}
+.svc h3{font-size:clamp(19px,2.6vw,24px);font-weight:700;letter-spacing:-.015em;
+  margin-bottom:9px;color:var(--ink)}
+.svc p{font-size:16px;color:var(--ink2);max-width:76ch}
+
 /* ---- contact ---- */
 #contact ul{list-style:none;margin:4px 0 8px}
 #contact ul li{font-size:15.5px;color:var(--ink2);padding-left:20px;position:relative;
@@ -199,7 +211,7 @@ html.js .reveal.in{opacity:1;transform:none}
     <div class="label">Services</div>
     <h2>What I do</h2>
     <p class="intro">Four things, and they are usually needed in this order.</p>
-    <div class="services"><div class="svc"><div class="ico">01</div><h3>Survey instrument design</h3><p>XLSForm instruments with skip logic, multilingual labels, repeat groups and in-form validation — so errors are caught on the tablet, not in the dataset.</p></div><div class="svc"><div class="ico">02</div><h3>Self-hosted deployment</h3><p>Your own ODK Central or REDCap server: Docker, TLS, role-based access and PostgreSQL backups that have actually been restored. The data stays on infrastructure you control.</p></div><div class="svc"><div class="ico">03</div><h3>Monitoring dashboards</h3><p>Live progress by site, interviewer performance and data-quality flags in R or Python — the view that catches a failing enumerator in week two, not month four.</p></div><div class="svc"><div class="ico">04</div><h3>Data governance documents</h3><p>Data management plans, SOPs, de-identification procedures and access registers, written to the conditions donors and ethics committees actually set.</p></div></div>
+    <div class="services"><div class="svc"><h3>Survey Instrument Design</h3><p>Build XLSForm instruments with skip logic, multilingual labels, repeat groups and in-form validation &mdash; so errors are caught on the tablet, in front of the respondent, rather than in the dataset months later.</p></div><div class="svc"><h3>Self-Hosted Deployment &amp; Server Management</h3><p>Stand up and maintain your own ODK Central or REDCap server: Docker, TLS, role-based access and PostgreSQL backups that have actually been restored. The data stays on infrastructure you control.</p></div><div class="svc"><h3>Monitoring Dashboards</h3><p>Turn live submissions into coverage by site, interviewer performance and data-quality flags in Python or R &mdash; the view that catches a failing enumerator in week two instead of month four.</p></div><div class="svc"><h3>Data Governance &amp; Documentation</h3><p>Write the data management plans, SOPs, de-identification procedures and access registers that donors and ethics committees actually ask for, matched to the conditions in your protocol.</p></div></div>
 
     <div class="resume">
       <div>
@@ -225,18 +237,18 @@ html.js .reveal.in{opacity:1;transform:none}
         <p>A household nutrition survey running on my own ODK Central server. Cascading site and cluster lists, repeat groups sized by an earlier answer, and a red flag the moment a child's MUAC falls below 115&nbsp;mm. Open it on a phone.</p>
         <div class="go">View project &rarr;</div>
       </div>
+    </a><a class="proj" href="project-monitoring-dashboard.html">
+      <img class="shot" src="shot-dash.jpg" alt="Field monitoring dashboard">
+      <div class="body">
+        <h3>Field monitoring dashboard</h3>
+        <p>What a study team watches each week: coverage against target by site, compliance with the visit rule, interviewer quality flags and specimen chain of custody &mdash; with each site officer seeing only their own site.</p>
+        <div class="go">View project &rarr;</div>
+      </div>
     </a><a class="proj soon" href="#">
       <div class="shot"><span>The form definition</span></div>
       <div class="body">
         <h3>The form definition</h3>
         <p>The XLSForm behind the instrument, with every calculation, constraint and skip rule documented so the logic can be checked rather than taken on trust.</p>
-        <div class="go">In preparation</div>
-      </div>
-    </a><a class="proj soon" href="#">
-      <div class="shot"><span>Monitoring dashboard</span></div>
-      <div class="body">
-        <h3>Monitoring dashboard</h3>
-        <p>Synthetic submissions turned into what a study team watches each week: progress by site, interviewer performance, quality flags and a map of visited clusters.</p>
         <div class="go">In preparation</div>
       </div>
     </a><a class="proj soon" href="#">
@@ -302,10 +314,7 @@ html.js .reveal.in{opacity:1;transform:none}
     '#home .stack', '#home .btn',
     'section .wrap > .label', 'section .wrap > h2', 'section .wrap > .intro',
     'section .wrap > p', 'section .wrap > ul', 'section .wrap > .btn',
-    'section .wrap > .resume',
-    'article > h2', 'article > h3', 'article > p', 'article > figure',
-    'article > table', 'article > .embed',
-    '.wrap > .back', '.wrap > .ptitle', '.wrap > .psub'
+    'section .wrap > .resume'
   ].join(',');
 
   var GROUPS = ['.services', '.projects', '.creds', '.tools', '.blocks'];
