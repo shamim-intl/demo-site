@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<title>Field monitoring dashboard — Shamim Hossain</title>
+<meta name="description" content="A multi-site field monitoring dashboard with role-based access, built on ODK Central submissions.">
+<style>
+:root{
+  --bg:#081b21; --mint:#8fd4cd; --line:rgba(143,212,205,.22);
+  --gold:#eab55c; --gold2:#f0c274;
+  --ink:#f0f7f6; --ink2:rgba(240,247,246,.68); --ink3:rgba(240,247,246,.42);
+  --card:rgba(255,255,255,.035); --cardh:rgba(143,212,205,.075);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{font-family:"Archivo",system-ui,-apple-system,sans-serif;background:var(--bg);
+  color:var(--ink);line-height:1.65;min-height:100vh;
+  background-image:radial-gradient(1000px 680px at 80% -4%,rgba(31,107,116,.42),transparent 62%),
+    linear-gradient(168deg,#081b21 0%,#0c2a31 48%,#123f47 100%);
+  background-attachment:fixed}
+img{max-width:100%;display:block}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+@media(min-width:760px){.wrap{padding:0 24px}}
+
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
+  background:rgba(8,27,33,.78);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;
+  gap:16px;height:60px}
+.brand{font-weight:700;font-size:15.5px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--gold2)}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap}
+.navlinks a{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.04em;
+  color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:6px}
+.navlinks a:hover{color:var(--mint);background:var(--cardh)}
+@media(max-width:600px){.brand{display:none}.navlinks{width:100%;justify-content:space-between}
+  .navlinks a{padding:6px 4px;font-size:11.5px}}
+
+section{padding:64px 0}
+@media(min-width:760px){section{padding:84px 0}}
+.label{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--mint);margin-bottom:12px}
+h2{font-size:clamp(23px,3.6vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.2;
+  margin-bottom:12px}
+h2 em{font-style:normal;color:var(--gold2)}
+.intro{font-size:16px;color:var(--ink2);max-width:62ch;margin-bottom:30px}
+.btn{display:inline-block;margin-top:22px;font-family:"IBM Plex Mono",monospace;
+  font-size:13px;letter-spacing:.04em;text-decoration:none;color:var(--bg);
+  background:var(--gold);padding:11px 20px;border-radius:8px;font-weight:500;
+  transition:background .18s,transform .18s}
+.btn:hover{background:var(--gold2);transform:translateY(-1px)}
+
+#contact ul{list-style:none;margin:4px 0 8px}
+#contact ul li{font-size:15.5px;color:var(--ink2);padding-left:20px;position:relative;
+  margin-bottom:7px}
+#contact ul li:before{content:"→";position:absolute;left:0;color:var(--gold)}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:14px;margin-top:34px}
+.block{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.block .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mint);margin-bottom:7px}
+.block a,.block span{font-size:15px;color:var(--ink);text-decoration:none;word-break:break-word}
+.block a:hover{color:var(--gold2)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink3)}
+.back{display:inline-block;margin:34px 0 10px;font-family:"IBM Plex Mono",monospace;
+  font-size:12.5px;color:var(--mint);text-decoration:none}
+.back:hover{color:var(--gold2)}
+.ptitle{font-size:clamp(27px,5vw,40px);font-weight:700;letter-spacing:-.025em;line-height:1.12}
+.psub{font-size:17px;color:var(--gold2);margin-top:10px}
+article{padding-bottom:40px}
+article h2{margin-top:52px}
+article h3{font-size:18px;font-weight:600;margin:26px 0 8px}
+article p{font-size:16px;color:var(--ink2);margin-bottom:14px;max-width:64ch}
+article figure{margin:18px 0 24px}
+article figure img{border:1px solid var(--line);border-radius:10px;width:100%}
+article figcaption{font-size:13.5px;color:var(--ink3);margin-top:9px}
+table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:14.5px}
+th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);
+  vertical-align:top}
+th{color:var(--mint);font-family:"IBM Plex Mono",monospace;font-size:11.5px;
+  letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+td{color:var(--ink2)}
+td:first-child{color:var(--ink);width:34%;padding-right:18px}
+
+html.js .reveal{opacity:0;transform:translateY(18px);will-change:opacity,transform;
+  transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+html.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html.js .reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html">Shamim<span>.</span></a>
+  <div class="navlinks">
+    <a href="index.html#home">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#portfolio">Portfolio</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+</div></nav>
+
+<div class="wrap">
+  <a class="back" href="index.html#portfolio">&larr; Back to portfolio</a>
+  <h1 class="ptitle">Field monitoring dashboard</h1>
+  <p class="psub">Multi-site progress, data quality and specimen tracking, with role-based access</p>
+</div>
+
+<div class="wrap"><article>
+
+  <h2>Summary</h2>
+  <figure>
+    <img src="shot-dash-overview.jpg" alt="Dashboard overview: coverage by site and daily home visits">
+    <figcaption>Overview, all sites. Synthetic data throughout.</figcaption>
+  </figure>
+  <p>A monitoring dashboard for the same demonstration study &mdash; the view a study
+     team opens on Sunday morning to find out what the field actually did last week.
+     It reads submissions from ODK Central, and every figure on it is calculated from
+     those submissions rather than typed into a spreadsheet by hand.</p>
+  <p>Three sites, roughly 4,800 participants, each to be visited at home twice a month.
+     Everything shown here is generated.</p>
+  <h2>Problem statement</h2>
+  <p>On a longitudinal study the damage is never a single bad record. It is a site that
+     has been running at sixty per cent coverage for five weeks, an interviewer whose
+     forms take four minutes when everyone else needs eighteen, a specimen that left the
+     field in December and was never logged at the laboratory.</p>
+  <p>All three are visible in the data from the first week. None of them is visible to
+     anyone who only looks at a submission count. By the time the analyst opens the
+     dataset, the fieldwork is over and nothing can be re-collected.</p>
+  <p>So the question a monitoring dashboard has to answer is not "how many submissions
+     do we have". It is "where is this study quietly going wrong, and who needs to be
+     told today".</p>
+
+  <h2>What it shows</h2>
+
+  <h3>Coverage against target, not raw counts</h3>
+  <p>Each site has a denominator &mdash; the participants enrolled there &mdash; so
+     coverage is a percentage of what was promised, not a number that always goes up.
+     A site sitting at 62% while its neighbours are above 80% is a conversation on
+     Monday, not a finding in the final report.</p>
+
+  <h3>Compliance with the visit rule</h3>
+  <p>The study rule is two home visits per participant per month. The dashboard counts
+     the participants who actually received two, which is a far harsher and more useful
+     number than total visits made.</p>
+
+  <h3>Interviewer performance and quality flags</h3>
+  <p>Visits completed, median time on the form, and a count of submissions that tripped
+     a quality rule: forms finished implausibly fast, GPS points more than 500&nbsp;m
+     from the cluster they claim, repeated identical measurements, visits recorded
+     outside working hours. The rules run nightly over new submissions.</p>
+  <figure>
+    <img src="shot-dash-staff.jpg" alt="Interviewer performance table with quality flags">
+    <figcaption>One interviewer here has normal visit numbers and eleven flags. That is
+      the pattern the page exists to surface.</figcaption>
+  </figure>
+
+  <h3>Specimen chain of custody</h3>
+  <p>Cases identified, samples collected in the field, samples logged on arrival at the
+     laboratory, and the gap between the last two. Any specimen that left a household
+     and never reached the laboratory appears by ID, with the number of days it has been
+     open.</p>
+  <figure>
+    <img src="shot-dash-specimens.jpg" alt="Specimen tracking: collected, received and unaccounted for">
+    <figcaption>Field-to-laboratory reconciliation, by site.</figcaption>
+  </figure>
+
+  <h3>Working lists, not just charts</h3>
+  <p>Participants not yet visited this period, households that have relocated, and
+     specimens still open are each available as a filtered list a supervisor can
+     download and work through. A chart tells you a problem exists; a list tells a
+     field officer which doors to knock on.</p>
+  <h2>Access control</h2>
+  <p>Monitoring data is operational data about identifiable households, so who sees what
+     is part of the design rather than an afterthought.</p>
+  <table>
+    <tr><th>Role</th><th>Sees</th></tr>
+    <tr><td>Principal Investigator</td><td>All sites, all views, full download</td></tr>
+    <tr><td>Data manager</td><td>All sites, plus the quality-flag queues</td></tr>
+    <tr><td>Site medical officer</td><td>Their own site only &mdash; views and downloads are
+      filtered before the page is rendered, not hidden in the interface</td></tr>
+    <tr><td>Everyone else</td><td>No access; the dashboard is not public</td></tr>
+  </table>
+  <p>The filter is applied to the query, so a site officer's export contains only their
+     own site's rows. Nothing is masked client-side, because anything sent to the browser
+     can be read in the browser.</p>
+
+  <h2>How the data gets there</h2>
+  <p>Submissions are pulled from ODK Central through its API on a schedule and cached,
+     so the dashboard stays fast and the collection server is not hit by every page view.
+     A refresh button forces an immediate pull when a supervisor needs the last hour's
+     work.</p>
+  <p>Derived indicators &mdash; coverage, compliance, flags, specimen reconciliation
+     &mdash; are computed in one place and reused across every view, so a number cannot
+     disagree with itself from one page to the next.</p>
+  <p>No participant names or contact details are shown on any chart. The working lists
+     carry study IDs, and only the roles that need an address to plan a visit can see one.</p>
+
+  <h2>Tools and technologies</h2>
+  <table>
+    <tr><th>Tool</th><th>Used for</th></tr>
+    <tr><td>Python (pandas)</td><td>Indicator calculation, quality rules, reconciliation</td></tr>
+    <tr><td>Streamlit</td><td>The application itself: filters, views, downloads</td></tr>
+    <tr><td>Plotly</td><td>Coverage, daily visit and comparison charts</td></tr>
+    <tr><td>ODK Central API</td><td>Scheduled submission pulls</td></tr>
+    <tr><td>R / Shiny</td><td>The earlier single-site version of this dashboard</td></tr>
+    <tr><td>Git / GitHub</td><td>Version control and deployment</td></tr>
+  </table>
+
+  <h2>Related</h2>
+  <table>
+    <tr><th>Resource</th><th>Link</th></tr>
+    <tr><td>The instrument this monitors</td><td><a href="project-survey-instrument.html" style="color:var(--mint)">Live survey instrument &rarr;</a></td></tr>
+    <tr><td>Dashboard source and demo</td><td><span style="color:var(--ink3)">In preparation</span></td></tr>
+    <tr><td>Data management plan</td><td><span style="color:var(--ink3)">In preparation</span></td></tr>
+  </table>
+
+</article></div>
+<section id="contact">
+  <div class="wrap">
+    <div class="label">Contact</div>
+    <h2>Let's build something <em>that holds up.</em></h2>
+    <p class="intro">Running a study and not sure the data will survive it? I can help with:</p>
+    <ul>
+      <li>Designing the survey instrument &mdash; multilingual, validated, field-tested</li>
+      <li>Standing up and maintaining your own server, so the data stays yours</li>
+      <li>The data management plan and SOPs your donor or ethics committee asks for</li>
+    </ul>
+    <a class="btn" href="mailto:shamimuclabd88@gmail.com">Send me an email &rarr;</a>
+
+    <div class="blocks">
+      <div class="block"><div class="k">Email</div><a href="mailto:shamimuclabd88@gmail.com">shamimuclabd88@gmail.com</a></div>
+      <div class="block"><div class="k">LinkedIn</div><a href="https://www.linkedin.com/in/shamim-hossain-data">in/shamim-hossain-data</a></div>
+      <div class="block"><div class="k">GitHub</div><a href="https://github.com/shamim-intl">github.com/shamim-intl</a></div>
+      <div class="block"><div class="k">Based in</div><span>Dhaka, Bangladesh</span></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span>&copy; 2026 Shamim Hossain</span>
+  <span>Built to be checked, not just believed.</span>
+</div></footer>
+<script>
+(function(){
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window) || reduce) return;
+  root.classList.add('js');
+
+  var SOLO = [
+    'section .wrap > .label', 'section .wrap > h2', 'section .wrap > .intro',
+    'section .wrap > p', 'section .wrap > ul', 'section .wrap > .btn',
+    'article > h2', 'article > h3', 'article > p', 'article > figure',
+    'article > table',
+    '.wrap > .back', '.wrap > .ptitle', '.wrap > .psub'
+  ].join(',');
+
+  var items = [];
+  document.querySelectorAll(SOLO).forEach(function(el){
+    el.classList.add('reveal'); items.push(el);
+  });
+  document.querySelectorAll('.blocks').forEach(function(group){
+    Array.prototype.forEach.call(group.children, function(child, i){
+      child.classList.add('reveal');
+      child.style.transitionDelay = Math.min(i * 70, 420) + 'ms';
+      items.push(child);
+    });
+  });
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      e.target.classList.toggle('in', e.isIntersecting);
+    });
+  }, { rootMargin: '-6% 0px -6% 0px', threshold: 0.05 });
+
+  items.forEach(function(el){ io.observe(el); });
+
+  requestAnimationFrame(function(){
+    items.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight * 0.94) el.classList.add('in');
+    });
+  });
+})();
+</script>
+</body></html>
